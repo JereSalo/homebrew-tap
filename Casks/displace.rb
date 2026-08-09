@@ -1,6 +1,6 @@
 cask "displace" do
-  version "2.2.2"
-  sha256 "e393e58c0e785c4f9ebdb4397ef007e28f988bc224389921dd6e1c92c60fc340"
+  version "2.3.0"
+  sha256 "173d41229a2ff7f5e766952ed04cdd01d7a38aeb80dac120529f0f5d9f9f5e88"
 
   url "https://api.displaceapp.com/download/#{version}",
       verified: "api.displaceapp.com/"
