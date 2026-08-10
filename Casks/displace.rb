@@ -14,8 +14,37 @@ cask "displace" do
   end
 
   auto_updates true
-  depends_on cask: "jeresalo/tap/displace-homebrew-migration"
-  depends_on formula: "jeresalo/tap/displace-homebrew-migration-check"
+  # BEGIN legacy Homebrew receipt protection
+  receipt_version = cask.installed_version
+  legacy_receipt = receipt_version && Version.new(receipt_version) < Version.new("2.3.1")
+  safe_installed_app = false
+  if legacy_receipt
+    installed_app = Pathname(appdir)/"Displace.app"
+    requirement = 'anchor apple generic and identifier "com.jeresalo.Displace" and ' \
+                  'certificate leaf[subject.OU] = "MJJ3VH6CT8"'
+    signature_matches = Kernel.system(
+      "/usr/bin/codesign",
+      "--verify",
+      "--deep",
+      "--strict",
+      "--all-architectures",
+      "-R=#{requirement}",
+      installed_app.to_s,
+      out: File::NULL,
+      err: File::NULL,
+    )
+    if signature_matches
+      bundle_version = ::Homebrew::BundleVersion.from_info_plist(installed_app/"Contents/Info.plist")
+      installed_version = bundle_version&.short_version
+      safe_installed_app = !installed_version.nil? && Version.new(installed_version) >= Version.new("2.3.1")
+    end
+  end
+  if legacy_receipt && !safe_installed_app
+    depends_on cask: "jeresalo/tap/displace-homebrew-migration"
+    depends_on formula: "jeresalo/tap/displace-homebrew-migration-check"
+  end
+  # END legacy Homebrew receipt protection
+
   depends_on macos: :sonoma
 
   app "Displace.app"
@@ -39,7 +68,8 @@ cask "displace" do
 
   # Homebrew runs uninstall artifacts during upgrades. Never invoke Displace's
   # full uninstaller here because it removes the license and user settings.
-  # Normal `brew uninstall` intentionally preserves them. Users who want a full
+  # Receipts created by this cask preserve them. Legacy receipts receive the
+  # migration dependencies above before an upgrade. Users who want a full
   # cleanup should use Settings > Diagnostics > Uninstall Displace.
   uninstall quit: "com.jeresalo.Displace"
 

@@ -8,6 +8,10 @@ cask "displace-homebrew-migration" do
   desc "Protects settings and licenses while upgrading legacy Displace receipts"
   homepage "https://displaceapp.com/"
 
+  livecheck do
+    skip "frozen compatibility bridge"
+  end
+
   depends_on macos: :sonoma
 
   installer script: {
