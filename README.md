@@ -4,16 +4,17 @@ Homebrew tap for [Displace](https://displaceapp.com), a macOS app that lets you 
 
 ## Install
 
-```sh
-brew install --cask jeresalo/tap/displace
-```
+The Homebrew cask is temporarily disabled because receipts created before
+August 10, 2026 can run destructive uninstall cleanup during an upgrade. Use
+the signed and notarized download from [displaceapp.com](https://displaceapp.com)
+while the old receipts are migrated safely.
 
-The main download lives at [displaceapp.com](https://displaceapp.com); this tap is just an alternate install path. Displace updates itself through Sparkle, so it's an `auto_updates` cask and `brew upgrade` leaves it alone.
+Existing Homebrew users should let Displace update itself through Sparkle. Do
+not run `brew upgrade`, `brew reinstall`, or `brew uninstall` for Displace until
+the receipt migration is available.
 
 ## Uninstall
 
-```sh
-brew uninstall --cask displace
-```
-
-This runs Displace's built-in uninstaller first (restores your displays, unregisters the login item and helper, frees the license slot, removes settings and logs), then deletes the app.
+Use Settings > Diagnostics > Uninstall Displace inside the app. It lets you
+choose whether to keep your settings and whether to remove this Mac from the
+license.

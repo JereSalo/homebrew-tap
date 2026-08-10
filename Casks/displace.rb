@@ -13,32 +13,18 @@ cask "displace" do
     strategy :sparkle, &:short_version
   end
 
+  disable! date: "2026-08-10", because: "older Homebrew receipts can erase Displace settings during an upgrade"
+
   auto_updates true
   depends_on macos: :sonoma
 
   app "Displace.app"
 
-  # Run the app's own uninstaller first: only Displace can unregister its
-  # SMAppService login item and helper, so a plain delete would leave a ghost
-  # login item behind. It also restores displays, frees the license slot, and
-  # removes settings/logs. The zap below is a backstop.
-  #
-  # Invoked through /bin/sh (which always exists) instead of pointing
-  # `executable:` straight at the app binary. Homebrew hard-errors an uninstall
-  # when an absolute `executable:` is missing, which would wedge `brew upgrade`/
-  # `uninstall` for anyone whose Displace.app was already deleted or moved. The
-  # guard runs the uninstaller only when the binary is present and swallows a
-  # non-zero exit, so a missing or failing app degrades to a no-op.
-  uninstall quit:   "com.jeresalo.Displace",
-            script: {
-              executable: "/bin/sh",
-              args:       [
-                "-c",
-                "bin=\"#{appdir}/Displace.app/Contents/MacOS/Displace\"; " \
-                "[ -x \"$bin\" ] && \"$bin\" --uninstall || true",
-              ],
-              sudo:       false,
-            }
+  # Homebrew runs uninstall artifacts during upgrades. Never invoke Displace's
+  # full uninstaller here because it removes the license and user settings.
+  # Normal `brew uninstall` intentionally preserves them. Users who want a full
+  # cleanup should use Settings > Diagnostics > Uninstall Displace.
+  uninstall quit: "com.jeresalo.Displace"
 
   zap trash: [
     "~/Library/Application Support/Displace",
