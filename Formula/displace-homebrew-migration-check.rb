@@ -1,7 +1,7 @@
 class DisplaceHomebrewMigrationCheck < Formula
   desc "Fails closed when a vulnerable Displace app remains before a Homebrew upgrade"
   homepage "https://displaceapp.com/"
-  url "https://api.displaceapp.com/download/2.3.2"
+  url "https://api.displaceapp.com/download/2.3.2", using: :nounzip
   sha256 "818b18804c6386276853c9989d5b742740237c7affd7e896594f949cac28ff4f"
 
   def install

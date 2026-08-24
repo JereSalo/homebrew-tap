@@ -2,7 +2,7 @@ cask "displace-homebrew-migration" do
   version "2.3.2"
   sha256 "818b18804c6386276853c9989d5b742740237c7affd7e896594f949cac28ff4f"
 
-  url "https://api.displaceapp.com/download/#{version}",
+  url "https://api.displaceapp.com/download/2.3.2",
       verified: "api.displaceapp.com/"
   name "Displace Homebrew Migration"
   desc "Protects settings and licenses while upgrading legacy Displace receipts"
