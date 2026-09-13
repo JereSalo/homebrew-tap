@@ -2,8 +2,7 @@ cask "displace" do
   version "2.5.0"
   sha256 "999ce0d997f647f7131d1fa262dfec77530e64e5322ff74abde196273d6c089c"
 
-  url "https://api.displaceapp.com/download/#{version}",
-      verified: "api.displaceapp.com/"
+  url "https://api.displaceapp.com/download/#{version}"
   name "Displace"
   desc "Arrange displays and move across them your way"
   homepage "https://displaceapp.com/"
@@ -48,23 +47,6 @@ cask "displace" do
   depends_on macos: :sonoma
 
   app "Displace.app"
-
-  # After an update the helper LaunchAgent's binary gets a new cdhash, which
-  # leaves launchd's cached launch constraint stale and crash-loops the helper
-  # until it's re-registered from a running app instance. Run the app's headless
-  # heal mode so a `brew upgrade` with the app closed still leaves the helper
-  # alive (it boots the wedged job out, re-registers, waits for a live
-  # heartbeat, then exits on its own). Best-effort, so a heal hiccup never fails
-  # the upgrade; the app also heals itself on its next normal launch.
-  #
-  # This was motivated by an uncommon bug I discovered, but I'd rather prevent
-  # any possible issues in which the user is left with their displays on zigzag
-  # while Displace is closed.
-  postflight do
-    system_command "/usr/bin/open",
-                   args:         ["-ngj", "#{appdir}/Displace.app", "--args", "--heal-helper"],
-                   must_succeed: false
-  end
 
   # Homebrew runs uninstall artifacts during upgrades. Never invoke Displace's
   # full uninstaller here because it removes the license and user settings.
