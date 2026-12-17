@@ -1,6 +1,6 @@
 cask "displace" do
-  version "2.6.1"
-  sha256 "d81a49d65e28ca22dc91f1a3350ad57f40b3805b970c2b0b402f0e9133e52f60"
+  version "3.0.0"
+  sha256 "ef79a1fe55d5a1cad8274949ec3aece237369cf189a11c22e3aa6b6a3c2a1bf9"
 
   url "https://api.displaceapp.com/download/#{version}"
   name "Displace"
@@ -14,7 +14,8 @@ cask "displace" do
 
   auto_updates true
   # BEGIN legacy Homebrew receipt protection
-  receipt_version = cask.installed_version
+  # Homebrew's loader has a local variable named cask while it evaluates this block.
+  receipt_version = @cask.installed_version
   legacy_receipt = receipt_version && Version.new(receipt_version) < Version.new("2.3.1")
   safe_installed_app = false
   if legacy_receipt

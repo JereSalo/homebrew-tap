@@ -38,11 +38,9 @@ class DisplaceHomebrewMigrationCheck < Formula
       :unreadable
     end
 
-    verify_safe_displace_app(app) if status == :present
-    verify_installed_migration_guard if status == :unreadable
-  end
+    return if status == :missing
+    return verify_safe_displace_app(app) if status == :present
 
-  def verify_installed_migration_guard
     require "json"
 
     guard_root = HOMEBREW_PREFIX/"Caskroom/displace-homebrew-migration"
